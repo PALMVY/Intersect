@@ -44,12 +44,15 @@ export const recordQuizScore = (rows: ProgressRow[], houseId: number, score: num
     isEditable(row) ? { ...row, bestQuizScore: Math.max(row.bestQuizScore, score) } : row,
   );
 
+/** Só os módulos de nível Iniciante são obrigatórios; intermediário e avançado são aprofundamento opcional. */
+export const requiredModules = (house: House) => house.modules.filter((module) => module.level === "beginner");
+
 const hasFinishedHouse = (row: ProgressRow, house: House): boolean =>
-  house.modules.every((module) => row.checklistDone.includes(moduleId(module))) &&
+  requiredModules(house).every((module) => row.checklistDone.includes(moduleId(module))) &&
   row.bestQuizScore >= PASS_THRESHOLD;
 
 /**
- * Conclui as Casas em andamento que cumpriram checklist e prova e libera a Casa seguinte.
+ * Conclui as Casas em andamento que cumpriram os módulos obrigatórios e a prova e libera a Casa seguinte.
  * `completed` é terminal. Também libera Casas adicionadas depois, cuja anterior já estava concluída.
  */
 export const completeIfEligible = (rows: ProgressRow[], houses: House[]): ProgressRow[] => {

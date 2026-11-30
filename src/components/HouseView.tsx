@@ -55,12 +55,16 @@ export function HouseView({ house, allHouses, initialRows, initialSignals, userI
   const nextHouse = allHouses.find((candidate) => candidate.order_index > house.order_index);
   const nextRow = nextHouse && rows.find((candidate) => candidate.houseId === nextHouse.order_index);
 
-  const items: ChecklistItem[] = house.modules.map((module) => ({
+  const toItem = (module: House["modules"][number]): ChecklistItem => ({
     id: moduleId(module),
     text: module.title,
     detail: `${LEVEL_LABEL[module.level]} · ${module.estimated_minutes} min · ${module.source_reference}`,
     description: module.content_markdown,
-  }));
+  });
+  const coreItems = house.modules.filter((module) => module.level === "beginner").map(toItem);
+  const deepItems = house.modules.filter((module) => module.level !== "beginner").map(toItem);
+  // Quem já marcou algum módulo opcional vê a seção aberta, para não "sumir" com o progresso.
+  const deepStarted = deepItems.some((item) => row.checklistDone.includes(item.id));
 
   // Salva primeiro; só atualiza a tela se o banco confirmou, para nunca mostrar progresso que não existe.
   const persist = async (next: ProgressRow[]): Promise<boolean> => {
@@ -109,17 +113,14 @@ export function HouseView({ house, allHouses, initialRows, initialSignals, userI
     }
   };
 
-  const changeSignal = async (
-    thinkerId: string,
-    patch: Partial<Pick<ThinkerSignal, "read" | "favorite">>,
-  ) => {
+  const toggleFavorite = async (thinkerId: string, favorite: boolean) => {
     setSaving(true);
     setError(null);
     try {
-      await saveThinkerSignal(db, userId, { thinkerId, ...patch });
+      await saveThinkerSignal(db, userId, { thinkerId, favorite });
       setSignals((previous) => ({
         ...previous,
-        [thinkerId]: { ...withDefaults(previous[thinkerId]), ...patch },
+        [thinkerId]: { ...withDefaults(previous[thinkerId]), favorite },
       }));
     } catch {
       setError(SAVE_ERROR);
@@ -163,12 +164,24 @@ export function HouseView({ house, allHouses, initialRows, initialSignals, userI
 
       <section aria-labelledby="pensadores">
         <h2 id="pensadores">Pensadores</h2>
-        <ThinkerList thinkers={house.philosophers} signals={signals} onChange={changeSignal} disabled={saving} />
+        <ThinkerList
+          thinkers={house.philosophers}
+          signals={signals}
+          onToggleFavorite={toggleFavorite}
+          disabled={saving}
+        />
       </section>
 
       <section aria-labelledby="modulos">
         <h2 id="modulos">Roteiro de estudo</h2>
-        <Checklist items={items} done={row.checklistDone} onToggle={toggleItem} disabled={saving} />
+        <Checklist items={coreItems} done={row.checklistDone} onToggle={toggleItem} disabled={saving} />
+        {deepItems.length > 0 && (
+          <details className="deep-dive" open={deepStarted}>
+            <summary>Aprofundamento opcional ({deepItems.length})</summary>
+            <p>Para quando quiser ir além. Não é preciso para concluir a Casa.</p>
+            <Checklist items={deepItems} done={row.checklistDone} onToggle={toggleItem} disabled={saving} />
+          </details>
+        )}
       </section>
 
       <section aria-labelledby="prova">

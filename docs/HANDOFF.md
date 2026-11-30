@@ -28,10 +28,17 @@ Plataforma de estudo de filosofia, mente e estratégia: trilha fixa de 12 Casas 
 
 - Abordagem B: conteúdo em JSON no repositório; Supabase só para login e progresso; correção da prova no cliente. Se o app virar público, a correção vai para o servidor.
 - Next.js 16 (App Router), TypeScript, Supabase (`@supabase/ssr`), Vitest, Playwright, Vercel. Em Next 16 o `middleware` se chama `proxy` (`src/proxy.ts`), e `cookies()` exige `<Suspense>`.
-- Casa conclui com **todos os módulos marcados** e **nota ≥ 70%** (constante `PASS_THRESHOLD`). Com 3 questões isso exige acertar as 3. Sam testou, tirou 67 e escolheu manter 70%.
+- Casa conclui com **todos os módulos Iniciante marcados** (desde 30/11; intermediário e avançado ficam recolhidos em "Aprofundamento opcional") e **nota ≥ 70%** (constante `PASS_THRESHOLD`). Com 3 questões isso exige acertar as 3. Sam testou, tirou 67 e escolheu manter 70%.
 - A mini-prova fica sempre aberta (sem exigir módulos antes).
 - Sem diagnóstico de entrada por enquanto (só faz sentido com conteúdo nas Casas 4, 7 e 10).
 - O `npm run build` roda a validação do conteúdo antes; JSON inválido falha o build com o nome do arquivo.
+
+## Simplificação da Casa 1 (30/11/2026, feedback do Gemini)
+
+- Roteiro mostra só os módulos Iniciante; o resto fica em "Aprofundamento opcional" (`<details>`), aberto se já houver algo marcado.
+- Cartões de Pensadores sem a caixa "Li sobre"; só Favoritar. A coluna `read` de `user_thinker_signal` continua no banco (dados antigos preservados), só não é mais exibida nem gravada. Nada de progresso dependia dela.
+- Glossário com dica (toque/clique/teclado/mouse) em `src/lib/glossary/terms.ts`: Cosmogonia, Physis, Arkhé, Logos, Ontologia, Devir. Só a 1ª ocorrência por bloco de texto vira dica.
+- Ideia futura, não feita: cartão do pensador abrir um painel lateral com biografia.
 
 ## Pendências, em ordem
 

@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 
 type RawHouse = {
   title: string;
-  modules: { title: string }[];
+  modules: { title: string; level: string }[];
   quiz: { options: string[]; correct_option_index: number }[];
 };
 const casa1: RawHouse = JSON.parse(readFileSync("content/houses/casa-01.json", "utf8"));
@@ -31,7 +31,8 @@ test.describe("com a conta de teste", () => {
     await expect(page.getByRole("heading", { name: "Fase 1" })).toBeVisible();
     await page.getByRole("link", { name: new RegExp(casa1.title) }).click();
 
-    for (const studyModule of casa1.modules) {
+    // Só os módulos Iniciante são obrigatórios; o aprofundamento fica recolhido e é opcional.
+    for (const studyModule of casa1.modules.filter((m) => m.level === "beginner")) {
       await page.getByRole("checkbox", { name: new RegExp(studyModule.title) }).check();
     }
 

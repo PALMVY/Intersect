@@ -25,6 +25,20 @@ describe("Checklist", () => {
     expect(onToggle).toHaveBeenCalledWith("beginner-1", true);
   });
 
+  it("tocar num termo do glossário na descrição não marca a caixa", async () => {
+    const onToggle = vi.fn();
+    const user = userEvent.setup();
+    render(
+      <Checklist
+        items={[{ id: "beginner-1", text: "Módulo A", description: "A busca pela Physis." }]}
+        done={[]}
+        onToggle={onToggle}
+      />,
+    );
+    await user.click(screen.getByRole("button", { name: "Physis" }));
+    expect(onToggle).not.toHaveBeenCalled();
+  });
+
   it("desabilita os itens enquanto salva", () => {
     render(<Checklist items={items} done={[]} onToggle={() => {}} disabled />);
     expect(screen.getByRole("checkbox", { name: /Módulo A/ })).toBeDisabled();

@@ -1,3 +1,5 @@
+import { GlossaryText } from "./GlossaryText";
+
 export type ChecklistItem = {
   id: string;
   text: string;
@@ -12,11 +14,12 @@ type Props = {
   disabled?: boolean;
 };
 
+// A descrição fica fora do <label> para que as dicas do glossário não marquem a caixa ao serem tocadas.
 export function Checklist({ items, done, onToggle, disabled = false }: Props) {
   return (
     <ul className="checklist">
       {items.map((item) => (
-        <li key={item.id}>
+        <li key={item.id} className={done.includes(item.id) ? "is-done" : undefined}>
           <label>
             <input
               type="checkbox"
@@ -27,9 +30,13 @@ export function Checklist({ items, done, onToggle, disabled = false }: Props) {
             <span>
               <strong>{item.text}</strong>
               {item.detail && <small> {item.detail}</small>}
-              {item.description && <span className="checklist-description">{item.description}</span>}
             </span>
           </label>
+          {item.description && (
+            <p className="checklist-description">
+              <GlossaryText text={item.description} />
+            </p>
+          )}
         </li>
       ))}
     </ul>

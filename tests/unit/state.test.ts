@@ -57,8 +57,12 @@ describe("completeIfEligible", () => {
     expect(stateOf(withProgress(ALL_MODULES, 60), 1)).toBe("in_progress");
   });
 
-  it("não conclui com nota 100 e checklist incompleto", () => {
-    expect(stateOf(withProgress(["beginner-1"], 100), 1)).toBe("in_progress");
+  it("não conclui com nota 100 e módulo Iniciante pendente", () => {
+    expect(stateOf(withProgress(["advanced-1"], 100), 1)).toBe("in_progress");
+  });
+
+  it("conclui só com os módulos Iniciante: o aprofundamento é opcional", () => {
+    expect(stateOf(withProgress(["beginner-1"], 70), 1)).toBe("completed");
   });
 
   it("conclui a Casa 1 e libera a 2 com checklist completo e nota 70", () => {

@@ -523,22 +523,25 @@ a.trail-card:hover {
   font-size: 0.9rem;
 }
 
-.checklist label {
-  display: flex;
-  gap: 0.85rem;
-  align-items: flex-start;
-  min-height: 44px;
+.checklist li {
   padding: 1rem 1.1rem;
   background: var(--glass);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  cursor: pointer;
 }
 
-.checklist label:has(input:checked) {
+.checklist li.is-done {
   border-color: var(--border-gold);
+}
+
+.checklist label {
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+  min-height: 44px;
+  cursor: pointer;
 }
 
 .checklist strong {
@@ -562,9 +565,87 @@ a.trail-card:hover {
 
 .checklist-description {
   display: block;
-  margin-top: 0.35rem;
+  margin: 0.35rem 0 0 2.1rem;
   color: var(--text-muted);
   font-size: 0.92rem;
+}
+
+/* Aprofundamento opcional (módulos intermediários e avançados, recolhidos) */
+.deep-dive {
+  margin-top: 1rem;
+}
+
+.deep-dive summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  color: var(--gold);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.deep-dive > p {
+  margin: 0 0 0.75rem;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+/* Glossário: termo sublinhado que abre uma dica ao tocar, clicar, focar ou passar o mouse */
+.term {
+  position: relative;
+  display: inline;
+}
+
+button.term-trigger {
+  display: inline;
+  min-height: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: none;
+  text-decoration: underline dotted var(--gold);
+  text-underline-offset: 3px;
+  cursor: help;
+}
+
+button.term-trigger:hover:not(:disabled) {
+  background: none;
+  box-shadow: none;
+  color: var(--gold);
+}
+
+.term-tip {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: calc(100% + 6px);
+  z-index: 20;
+  width: max-content;
+  max-width: min(18rem, 80vw);
+  padding: 0.6rem 0.75rem;
+  background: var(--surface-solid);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-style: normal;
+  letter-spacing: normal;
+  line-height: 1.45;
+  text-transform: none;
+  white-space: normal;
+}
+
+.term[data-open="true"] .term-tip,
+.term:hover .term-tip,
+.term:focus-within .term-tip {
+  display: block;
 }
 
 /* Mini-prova */
